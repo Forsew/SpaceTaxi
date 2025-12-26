@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://5r2wf0a3pq5q"]
+
+[ext_resource type="Script" uid="uid://cgbkyxdao8uh4" path="res://scenes/passenger.gd" id="1_qnfyg"]
+[ext_resource type="Texture2D" uid="uid://c65xpdbm8g8r2" path="res://icon.svg" id="2_6451v"]
+[ext_resource type="AudioStream" uid="uid://ccmp7bhmfjagd" path="res://assets/cashier-with-money.wav" id="3_6451v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ec8vq"]
+radius = 134.49535
+
+[node name="Passenger" type="Area2D"]
+script = ExtResource("1_qnfyg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(0.9057621, 0.9933242, 0.25494644, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_6451v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ec8vq")
+
+[node name="CoinSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_6451v")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

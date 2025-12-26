@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkhoqck768o4x"]
+
+[ext_resource type="Script" uid="uid://d4axagmi7d66m" path="res://scenes/DeliveryPoint.gd" id="1_i41ep"]
+[ext_resource type="Texture2D" uid="uid://c65xpdbm8g8r2" path="res://icon.svg" id="1_rb5xh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i41ep"]
+radius = 86.764046
+
+[node name="DeliveryPoint" type="Area2D"]
+script = ExtResource("1_i41ep")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(5.7756904e-07, 0.8510353, 0.85454345, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_rb5xh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_i41ep")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

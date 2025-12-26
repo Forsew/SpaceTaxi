@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://kcl7b5pktq3p"]
+
+[ext_resource type="Script" uid="uid://cufxfjmx8xtvu" path="res://scenes/FuelStation.gd" id="1_jqwfd"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_qhwt5"]
+size = Vector2(70, 70)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jqwfd"]
+radius = 45.694637
+
+[node name="FuelStation" type="Area2D"]
+modulate = Color(0.9999998, 0.41543555, 0.0015093803, 1)
+self_modulate = Color(0.50638026, 0.49750155, 0, 1)
+script = ExtResource("1_jqwfd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 0.4627451, 1)
+texture = SubResource("PlaceholderTexture2D_qhwt5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_jqwfd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,172 @@
+[gd_scene load_steps=6 format=3 uid="uid://b20agc3b630i0"]
+
+[ext_resource type="PackedScene" uid="uid://3ykeulgwc843" path="res://scenes/Player.tscn" id="1_rvslj"]
+[ext_resource type="PackedScene" uid="uid://c6jypn6kmi5o0" path="res://scenes/Planet.tscn" id="2_0bbpv"]
+[ext_resource type="Script" uid="uid://bnbui2bqrhai3" path="res://scenes/canvas_layer.gd" id="3_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://5r2wf0a3pq5q" path="res://scenes/Passenger.tscn" id="4_rarhs"]
+[ext_resource type="PackedScene" uid="uid://kcl7b5pktq3p" path="res://scenes/FuelStation.tscn" id="5_vcsgt"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_rvslj")]
+position = Vector2(563, 229)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="Planet" parent="." instance=ExtResource("2_0bbpv")]
+position = Vector2(153, 98)
+
+[node name="Planet2" parent="." instance=ExtResource("2_0bbpv")]
+position = Vector2(578, 503)
+
+[node name="Planet3" parent="." instance=ExtResource("2_0bbpv")]
+position = Vector2(965, 181)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("3_0bbpv")
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="GameOverMenu" type="Control" parent="CanvasLayer"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/GameOverMenu"]
+visibility_layer = 67
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.051970966, 0.05197096, 0.05197095, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverMenu/ColorRect"]
+layout_mode = 0
+offset_left = 585.0
+offset_top = 290.0
+offset_right = 722.0
+offset_bottom = 316.0
+text = "ИГРА ОКОНЧЕНА"
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverMenu/ColorRect"]
+layout_mode = 0
+offset_left = 564.0
+offset_top = 398.0
+offset_right = 754.0
+offset_bottom = 429.0
+text = "ПОПРОБОВАТЬ СНОВА"
+
+[node name="Passenger" parent="." instance=ExtResource("4_rarhs")]
+position = Vector2(170, 18)
+
+[node name="Passenger2" parent="." instance=ExtResource("4_rarhs")]
+position = Vector2(583, 436)
+
+[node name="FuelStation" parent="." instance=ExtResource("5_vcsgt")]
+position = Vector2(-46, 556)
+
+[node name="Label" type="Label" parent="FuelStation"]
+offset_left = -33.0
+offset_top = -56.0
+offset_right = 44.0
+offset_bottom = -33.0
+text = "Венера"
+
+[node name="Planet4" parent="." instance=ExtResource("2_0bbpv")]
+position = Vector2(-855, 722)
+
+[node name="Label" type="Label" parent="Planet4"]
+offset_left = 23.0
+offset_top = -65.0
+offset_right = 74.0
+offset_bottom = -42.0
+text = "Марс"
+
+[node name="Planet5" parent="." instance=ExtResource("2_0bbpv")]
+position = Vector2(2484, 609)
+
+[node name="Label" type="Label" parent="Planet5"]
+offset_left = 23.0
+offset_top = -65.0
+offset_right = 74.0
+offset_bottom = -42.0
+text = "Луна"
+
+[node name="Planet6" parent="." instance=ExtResource("2_0bbpv")]
+self_modulate = Color(0.6363248, 0.9536572, 0.19311315, 1)
+position = Vector2(-673, -314)
+
+[node name="Label" type="Label" parent="Planet6"]
+offset_left = 23.0
+offset_top = -65.0
+offset_right = 74.0
+offset_bottom = -42.0
+text = "Солнце"
+
+[node name="Planet7" parent="." instance=ExtResource("2_0bbpv")]
+self_modulate = Color(0.5019608, 0.25490198, 1, 1)
+position = Vector2(1715, -364)
+
+[node name="Label" type="Label" parent="Planet7"]
+offset_left = 23.0
+offset_top = -65.0
+offset_right = 74.0
+offset_bottom = -42.0
+text = "Сатурн"
+
+[node name="Planet8" parent="." instance=ExtResource("2_0bbpv")]
+modulate = Color(0, 0.65198547, 0.9675005, 1)
+position = Vector2(1358, 1293)
+
+[node name="Label" type="Label" parent="Planet8"]
+offset_left = 23.0
+offset_top = -65.0
+offset_right = 74.0
+offset_bottom = -42.0
+text = "Земля"
+
+[node name="Planet9" parent="." instance=ExtResource("2_0bbpv")]
+modulate = Color(0.1764706, 1, 0.5294118, 1)
+position = Vector2(127, 1196)
+
+[node name="Label" type="Label" parent="Planet9"]
+offset_left = 23.0
+offset_top = -68.0
+offset_right = 89.0
+offset_bottom = -45.0
+text = "Юпитер"
+
+[node name="FuelStation2" parent="." instance=ExtResource("5_vcsgt")]
+position = Vector2(-23, -492)
+
+[node name="Label" type="Label" parent="FuelStation2"]
+offset_left = -33.0
+offset_top = -56.0
+offset_right = 44.0
+offset_bottom = -33.0
+text = "Заправка"
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="BackgroundLayer"]
+amount = 500
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(2000, 2000)
+gravity = Vector2(0, 0)
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+
+[connection signal="pressed" from="CanvasLayer/GameOverMenu/ColorRect/RestartButton" to="CanvasLayer" method="_on_restart_button_pressed"]

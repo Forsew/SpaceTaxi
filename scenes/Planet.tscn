@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6jypn6kmi5o0"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xtblf"]
+size = Vector2(125, 125)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wsaxd"]
+radius = 85.09406
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xtblf"]
+radius = 243.34338
+
+[node name="Planet" type="StaticBody2D" groups=["planets"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.88574463, 0.6585207, 0.0736086, 1)
+self_modulate = Color(0.8818355, 0.117427446, 0.49419284, 1)
+texture = SubResource("PlaceholderTexture2D_xtblf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_wsaxd")
+
+[node name="GravityArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityArea"]
+shape = SubResource("CircleShape2D_xtblf")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
